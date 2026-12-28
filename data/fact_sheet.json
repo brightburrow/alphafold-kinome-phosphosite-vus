@@ -1,0 +1,1119 @@
+{
+  "project_id": "D05",
+  "project_slug": "alphafold-kinome-phosphosite-vus",
+  "brand": "BrightBurrow Labs",
+  "contact_email": "research@brightburrowlabs.com",
+  "website": "https://brightburrowlabs.com",
+  "clinvar_snapshot_sha256": "7b4da8d74cd17ae08ea0d03d145b98116afdb540c48df309022e7392c58fe9b2",
+  "funnel": {
+    "non_oncology_mendelian_genes_resolved": 404,
+    "oncology_genes_explicitly_excluded": 111,
+    "afk_covered_mendelian_genes": 323,
+    "afk_scored_phosphosites_total": 6684,
+    "afdb_structures_analyzed_sasa_plddt": 287,
+    "calibration_controls_total_in_afk_genes": 3303,
+    "calibration_2star_cytosolic_abolishing": 913,
+    "calibration_1star_cytosolic_abolishing": 2079,
+    "vus_canonical_verified_in_afk_genes": 17310,
+    "vus_direct_abolishing_non_STDE": 15206,
+    "vus_cytosolic_nuclear_topology": 11836,
+    "vus_at_afk_ms_indexed_site": 2898,
+    "vus_afk_high_or_very_high": 710,
+    "vus_afk_very_high_etd_ge_2_75": 300,
+    "vus_prescreened_rare_non_mito": 264,
+    "vus_zero_same_codon_blb_collision": 256,
+    "vus_unique_sites_ext1_ge_0_42": 168,
+    "vus_queued_for_4venue_prior_art_audit": 80,
+    "vus_strict_0_prior_art_survivors": 27,
+    "vus_live_gnomad_v4_all_ancestry_lt_1e4": 26,
+    "vus_surface_exposed_non_ghost_kinase": 24,
+    "vus_final_vetted_shortlist_in_vivo_supported": 20,
+    "unique_genes_in_final_shortlist": 19,
+    "oncology_blocklist_genes": 111,
+    "oncology_seed_overlaps_removed": 2,
+    "afk_absent_gt_2700aa": 27,
+    "afk_absent_le_2700aa_no_indexed_sites": 54,
+    "calibration_controls_with_afdb_plddt_rsa": 3020,
+    "calibration_controls_missing_afdb_non_cyto": 283
+  },
+  "calibration_headlines": {
+    "gold_2star_all_cyto_ms_paradox": {
+      "suite": "2star_gold",
+      "stratum": "all_cytosolic_abolishing",
+      "feature": "any_ms_afk_site",
+      "n_total": 913,
+      "n_plp": 460,
+      "n_blb": 453,
+      "plp_pos": 94,
+      "blb_pos": 113,
+      "plp_rate": 0.2043,
+      "blb_rate": 0.2494,
+      "ppv": 0.4541,
+      "odds_ratio": 0.7728,
+      "or_ci95_lo": 0.5591,
+      "or_ci95_hi": 1.0671,
+      "fisher_p": 0.11397,
+      "cmh_or": 0.5248,
+      "cmh_p": 0.013269,
+      "cmh_paired_genes": 154,
+      "cmh_doubly_informative_genes": 72
+    },
+    "gold_2star_all_cyto_uniprot_mod": {
+      "suite": "2star_gold",
+      "stratum": "all_cytosolic_abolishing",
+      "feature": "uniprot_mod_res",
+      "n_total": 913,
+      "n_plp": 460,
+      "n_blb": 453,
+      "plp_pos": 26,
+      "blb_pos": 9,
+      "plp_rate": 0.0565,
+      "blb_rate": 0.0199,
+      "ppv": 0.7429,
+      "odds_ratio": 2.9555,
+      "or_ci95_lo": 1.3219,
+      "or_ci95_hi": 7.2459,
+      "fisher_p": 0.005137,
+      "cmh_or": 1.6435,
+      "cmh_p": 0.63533,
+      "cmh_paired_genes": 154,
+      "cmh_doubly_informative_genes": 10
+    },
+    "gold_2star_all_cyto_afk_hv": {
+      "suite": "2star_gold",
+      "stratum": "all_cytosolic_abolishing",
+      "feature": "afk_high_or_vh",
+      "n_total": 913,
+      "n_plp": 460,
+      "n_blb": 453,
+      "plp_pos": 40,
+      "blb_pos": 16,
+      "plp_rate": 0.087,
+      "blb_rate": 0.0353,
+      "ppv": 0.7143,
+      "odds_ratio": 2.6012,
+      "or_ci95_lo": 1.3978,
+      "or_ci95_hi": 5.0507,
+      "fisher_p": 0.0013411,
+      "cmh_or": 1.373,
+      "cmh_p": 0.68881,
+      "cmh_paired_genes": 154,
+      "cmh_doubly_informative_genes": 23
+    },
+    "gold_2star_all_cyto_afk_vh": {
+      "suite": "2star_gold",
+      "stratum": "all_cytosolic_abolishing",
+      "feature": "afk_very_high",
+      "n_total": 913,
+      "n_plp": 460,
+      "n_blb": 453,
+      "plp_pos": 28,
+      "blb_pos": 6,
+      "plp_rate": 0.0609,
+      "blb_rate": 0.0132,
+      "ppv": 0.8235,
+      "odds_ratio": 4.8287,
+      "or_ci95_lo": 1.9336,
+      "or_ci95_hi": 14.3847,
+      "fisher_p": 0.00015147,
+      "cmh_or": 3.8338,
+      "cmh_p": 0.14704,
+      "cmh_paired_genes": 154,
+      "cmh_doubly_informative_genes": 12
+    },
+    "gold_2star_within_ms_afk_hv": {
+      "suite": "2star_gold",
+      "stratum": "within_ms_sites",
+      "feature": "afk_high_or_vh",
+      "n_total": 207,
+      "n_plp": 94,
+      "n_blb": 113,
+      "plp_pos": 40,
+      "blb_pos": 16,
+      "plp_rate": 0.4255,
+      "blb_rate": 0.1416,
+      "ppv": 0.7143,
+      "odds_ratio": 4.4907,
+      "or_ci95_lo": 2.2022,
+      "or_ci95_hi": 9.3748,
+      "fisher_p": 7.6651e-06,
+      "cmh_or": "inf",
+      "cmh_p": 0.05153,
+      "cmh_paired_genes": 13,
+      "cmh_doubly_informative_genes": 6
+    },
+    "gold_2star_within_ms_afk_vh": {
+      "suite": "2star_gold",
+      "stratum": "within_ms_sites",
+      "feature": "afk_very_high",
+      "n_total": 207,
+      "n_plp": 94,
+      "n_blb": 113,
+      "plp_pos": 28,
+      "blb_pos": 6,
+      "plp_rate": 0.2979,
+      "blb_rate": 0.0531,
+      "ppv": 0.8235,
+      "odds_ratio": 7.5657,
+      "or_ci95_lo": 2.8469,
+      "or_ci95_hi": 23.3335,
+      "fisher_p": 2.5578e-06,
+      "cmh_or": "inf",
+      "cmh_p": 0.092737,
+      "cmh_paired_genes": 13,
+      "cmh_doubly_informative_genes": 5
+    },
+    "gold_2star_idr70_afk_hv": {
+      "suite": "2star_gold",
+      "stratum": "idr_plddt_lt_70",
+      "feature": "afk_high_or_vh",
+      "n_total": 370,
+      "n_plp": 68,
+      "n_blb": 302,
+      "plp_pos": 17,
+      "blb_pos": 13,
+      "plp_rate": 0.25,
+      "blb_rate": 0.043,
+      "ppv": 0.5667,
+      "odds_ratio": 7.4103,
+      "or_ci95_lo": 3.1485,
+      "or_ci95_hi": 17.5675,
+      "fisher_p": 8.8079e-07,
+      "cmh_or": 0.5714,
+      "cmh_p": 1.0,
+      "cmh_paired_genes": 21,
+      "cmh_doubly_informative_genes": 4
+    },
+    "gold_2star_idr70_afk_vh": {
+      "suite": "2star_gold",
+      "stratum": "idr_plddt_lt_70",
+      "feature": "afk_very_high",
+      "n_total": 370,
+      "n_plp": 68,
+      "n_blb": 302,
+      "plp_pos": 15,
+      "blb_pos": 5,
+      "plp_rate": 0.2206,
+      "blb_rate": 0.0166,
+      "ppv": 0.75,
+      "odds_ratio": 16.8113,
+      "or_ci95_lo": 5.4511,
+      "or_ci95_hi": 60.9265,
+      "fisher_p": 1.6866e-08,
+      "cmh_or": 2.0,
+      "cmh_p": 1.0,
+      "cmh_paired_genes": 21,
+      "cmh_doubly_informative_genes": 2
+    },
+    "gold_2star_ms_idr70_afk_vh": {
+      "suite": "2star_gold",
+      "stratum": "ms_and_idr_plddt_lt_70",
+      "feature": "afk_very_high",
+      "n_total": 120,
+      "n_plp": 29,
+      "n_blb": 91,
+      "plp_pos": 15,
+      "blb_pos": 5,
+      "plp_rate": 0.5172,
+      "blb_rate": 0.0549,
+      "ppv": 0.75,
+      "odds_ratio": 18.4286,
+      "or_ci95_lo": 5.155,
+      "or_ci95_hi": 72.7917,
+      "fisher_p": 1.288e-07,
+      "cmh_or": "inf",
+      "cmh_p": 0.72367,
+      "cmh_paired_genes": 5,
+      "cmh_doubly_informative_genes": 1
+    },
+    "gold_2star_surface_afk_vh": {
+      "suite": "2star_gold",
+      "stratum": "surface_rsa_ge_0.20",
+      "feature": "afk_very_high",
+      "n_total": 612,
+      "n_plp": 199,
+      "n_blb": 413,
+      "plp_pos": 22,
+      "blb_pos": 6,
+      "plp_rate": 0.1106,
+      "blb_rate": 0.0145,
+      "ppv": 0.7857,
+      "odds_ratio": 8.4313,
+      "or_ci95_lo": 3.2316,
+      "or_ci95_hi": 25.7675,
+      "fisher_p": 3.9942e-07,
+      "cmh_or": 4.8121,
+      "cmh_p": 0.30193,
+      "cmh_paired_genes": 67,
+      "cmh_doubly_informative_genes": 7
+    },
+    "gold_2star_ordered_afk_hv": {
+      "suite": "2star_gold",
+      "stratum": "ordered_plddt_ge_70",
+      "feature": "afk_high_or_vh",
+      "n_total": 543,
+      "n_plp": 392,
+      "n_blb": 151,
+      "plp_pos": 23,
+      "blb_pos": 3,
+      "plp_rate": 0.0587,
+      "blb_rate": 0.0199,
+      "ppv": 0.8846,
+      "odds_ratio": 3.075,
+      "or_ci95_lo": 0.907,
+      "or_ci95_hi": 16.2112,
+      "fisher_p": 0.071462,
+      "cmh_or": 1.5088,
+      "cmh_p": 1.0,
+      "cmh_paired_genes": 82,
+      "cmh_doubly_informative_genes": 7
+    },
+    "all_1star_ms_paradox": {
+      "suite": "1star_all",
+      "stratum": "all_cytosolic_abolishing",
+      "feature": "any_ms_afk_site",
+      "n_total": 2079,
+      "n_plp": 923,
+      "n_blb": 1156,
+      "plp_pos": 160,
+      "blb_pos": 290,
+      "plp_rate": 0.1733,
+      "blb_rate": 0.2509,
+      "ppv": 0.3556,
+      "odds_ratio": 0.6262,
+      "or_ci95_lo": 0.501,
+      "or_ci95_hi": 0.7813,
+      "fisher_p": 2.2117e-05,
+      "cmh_or": 0.4607,
+      "cmh_p": 6.8131e-06,
+      "cmh_paired_genes": 189,
+      "cmh_doubly_informative_genes": 113
+    },
+    "all_1star_idr70_afk_vh": {
+      "suite": "1star_all",
+      "stratum": "idr_plddt_lt_70",
+      "feature": "afk_very_high",
+      "n_total": 983,
+      "n_plp": 154,
+      "n_blb": 829,
+      "plp_pos": 20,
+      "blb_pos": 16,
+      "plp_rate": 0.1299,
+      "blb_rate": 0.0193,
+      "ppv": 0.5556,
+      "odds_ratio": 7.584,
+      "or_ci95_lo": 3.6197,
+      "or_ci95_hi": 16.0315,
+      "fisher_p": 1.972e-08,
+      "cmh_or": 2.9468,
+      "cmh_p": 0.32502,
+      "cmh_paired_genes": 46,
+      "cmh_doubly_informative_genes": 14
+    },
+    "all_1star_ms_idr70_afk_vh": {
+      "suite": "1star_all",
+      "stratum": "ms_and_idr_plddt_lt_70",
+      "feature": "afk_very_high",
+      "n_total": 301,
+      "n_plp": 54,
+      "n_blb": 247,
+      "plp_pos": 20,
+      "blb_pos": 16,
+      "plp_rate": 0.3704,
+      "blb_rate": 0.0648,
+      "ppv": 0.5556,
+      "odds_ratio": 8.4926,
+      "or_ci95_lo": 3.7386,
+      "or_ci95_hi": 19.2443,
+      "fisher_p": 3.9236e-08,
+      "cmh_or": 2.0234,
+      "cmh_p": 0.63142,
+      "cmh_paired_genes": 13,
+      "cmh_doubly_informative_genes": 8
+    },
+    "neg_ctrl_non_cytosolic_1star": {
+      "suite": "neg_ctrl_non_cytosolic",
+      "stratum": "1star_all",
+      "feature": "afk_high_or_vh",
+      "n_total": 956,
+      "n_plp": 740,
+      "n_blb": 216,
+      "plp_pos": 2,
+      "blb_pos": 2,
+      "plp_rate": 0.0027,
+      "blb_rate": 0.0093,
+      "ppv": 0.5,
+      "odds_ratio": 0.29,
+      "or_ci95_lo": 0.0209,
+      "or_ci95_hi": 4.0288,
+      "fisher_p": 0.22157,
+      "cmh_or": 0.8,
+      "cmh_p": 1.0,
+      "cmh_paired_genes": 62,
+      "cmh_doubly_informative_genes": 3
+    },
+    "neg_ctrl_non_abolishing_1star": {
+      "suite": "neg_ctrl_non_abolishing_ST_DE",
+      "stratum": "1star_all",
+      "feature": "afk_high_or_vh",
+      "n_total": 203,
+      "n_plp": 56,
+      "n_blb": 147,
+      "plp_pos": 3,
+      "blb_pos": 11,
+      "plp_rate": 0.0536,
+      "blb_rate": 0.0748,
+      "ppv": 0.2143,
+      "odds_ratio": 0.6998,
+      "or_ci95_lo": 0.1209,
+      "or_ci95_hi": 2.7971,
+      "fisher_p": 0.7617,
+      "cmh_or": "inf",
+      "cmh_p": 1.0,
+      "cmh_paired_genes": 11,
+      "cmh_doubly_informative_genes": 0
+    }
+  },
+  "multivariable_logit": {
+    "2star_gold__all_cytosolic__afk_etd10": {
+      "n": 899,
+      "beta": 0.2011,
+      "or": 1.2227,
+      "or_ci95": [
+        0.8648,
+        1.7288
+      ],
+      "p_value": 0.25522,
+      "cluster_se_p_value": 0.33942,
+      "am_p": 1.7998e-47,
+      "plddt_p": 0.010737,
+      "rsa_p": 0.0017448,
+      "gene_prior_p": 3.4042e-05
+    },
+    "2star_gold__all_cytosolic__afk_vh_int": {
+      "n": 899,
+      "beta": 2.2419,
+      "or": 9.4112,
+      "or_ci95": [
+        1.9859,
+        44.5991
+      ],
+      "p_value": 0.0047386,
+      "cluster_se_p_value": 0.0023992,
+      "am_p": 1.3201e-46,
+      "plddt_p": 0.014833,
+      "rsa_p": 0.00092992,
+      "gene_prior_p": 4.2998e-05
+    },
+    "2star_gold__idr_plddt_lt_70__afk_etd10": {
+      "n": 367,
+      "beta": 0.437,
+      "or": 1.5481,
+      "or_ci95": [
+        0.929,
+        2.5797
+      ],
+      "p_value": 0.093498,
+      "cluster_se_p_value": 0.20671,
+      "am_p": 2.029e-15,
+      "plddt_p": 0.077786,
+      "rsa_p": 0.92196,
+      "gene_prior_p": 0.014323
+    },
+    "2star_gold__idr_plddt_lt_70__afk_vh_int": {
+      "n": 367,
+      "beta": 2.0932,
+      "or": 8.1111,
+      "or_ci95": [
+        1.0926,
+        60.2163
+      ],
+      "p_value": 0.040705,
+      "cluster_se_p_value": 0.043475,
+      "am_p": 2.6434e-15,
+      "plddt_p": 0.11404,
+      "rsa_p": 0.80635,
+      "gene_prior_p": 0.020531
+    },
+    "2star_gold__within_ms_sites__afk_etd10": {
+      "n": 198,
+      "beta": 0.4241,
+      "or": 1.5282,
+      "or_ci95": [
+        0.728,
+        3.2084
+      ],
+      "p_value": 0.26236,
+      "cluster_se_p_value": 0.29042,
+      "am_p": 1.0372e-09,
+      "plddt_p": 0.15405,
+      "rsa_p": 0.59197,
+      "gene_prior_p": 0.010587
+    },
+    "2star_gold__within_ms_sites__afk_vh_int": {
+      "n": 198,
+      "beta": 2.0676,
+      "or": 7.9056,
+      "or_ci95": [
+        1.5313,
+        40.8138
+      ],
+      "p_value": 0.013557,
+      "cluster_se_p_value": 0.0084695,
+      "am_p": 2.449e-09,
+      "plddt_p": 0.24331,
+      "rsa_p": 0.36255,
+      "gene_prior_p": 0.0080524
+    },
+    "1star_all__all_cytosolic__afk_etd10": {
+      "n": 2050,
+      "beta": 0.1878,
+      "or": 1.2066,
+      "or_ci95": [
+        0.9754,
+        1.4926
+      ],
+      "p_value": 0.083603,
+      "cluster_se_p_value": 0.14448,
+      "am_p": 5.8376e-95,
+      "plddt_p": 2.3494e-06,
+      "rsa_p": 0.0073564,
+      "gene_prior_p": 2.2507e-27
+    },
+    "1star_all__all_cytosolic__afk_vh_int": {
+      "n": 2050,
+      "beta": 1.6716,
+      "or": 5.3208,
+      "or_ci95": [
+        2.0644,
+        13.7133
+      ],
+      "p_value": 0.00053903,
+      "cluster_se_p_value": 0.0020045,
+      "am_p": 3.7831e-94,
+      "plddt_p": 4.1752e-06,
+      "rsa_p": 0.0046806,
+      "gene_prior_p": 3.3534e-27
+    },
+    "1star_all__idr_plddt_lt_70__afk_etd10": {
+      "n": 975,
+      "beta": 0.294,
+      "or": 1.3417,
+      "or_ci95": [
+        1.0047,
+        1.7919
+      ],
+      "p_value": 0.046431,
+      "cluster_se_p_value": 0.094414,
+      "am_p": 4.559e-30,
+      "plddt_p": 1.4904e-05,
+      "rsa_p": 0.87439,
+      "gene_prior_p": 8.8695e-11
+    },
+    "1star_all__idr_plddt_lt_70__afk_vh_int": {
+      "n": 975,
+      "beta": 1.4384,
+      "or": 4.2138,
+      "or_ci95": [
+        1.2564,
+        14.1325
+      ],
+      "p_value": 0.019824,
+      "cluster_se_p_value": 0.049686,
+      "am_p": 8.8278e-30,
+      "plddt_p": 1.8696e-05,
+      "rsa_p": 0.83064,
+      "gene_prior_p": 2.3743e-10
+    },
+    "1star_all__within_ms_sites__afk_etd10": {
+      "n": 436,
+      "beta": 0.3792,
+      "or": 1.4611,
+      "or_ci95": [
+        0.8799,
+        2.4262
+      ],
+      "p_value": 0.14275,
+      "cluster_se_p_value": 0.25299,
+      "am_p": 9.2929e-17,
+      "plddt_p": 0.0044347,
+      "rsa_p": 0.85653,
+      "gene_prior_p": 6.5795e-09
+    },
+    "1star_all__within_ms_sites__afk_vh_int": {
+      "n": 436,
+      "beta": 1.2305,
+      "or": 3.423,
+      "or_ci95": [
+        1.1512,
+        10.1777
+      ],
+      "p_value": 0.026882,
+      "cluster_se_p_value": 0.053272,
+      "am_p": 1.292e-16,
+      "plddt_p": 0.0067692,
+      "rsa_p": 0.7722,
+      "gene_prior_p": 1.1021e-08
+    }
+  },
+  "auroc_auprc": {
+    "2star_gold__within_ms_all": {
+      "n_full_afk": 207,
+      "n_full_plp": 94,
+      "n_full_blb": 113,
+      "afk_etd10_full_auroc": 0.6725,
+      "afk_etd10_full_auroc_ci95": [
+        0.5928,
+        0.7464
+      ],
+      "afk_etd10_full_auprc": 0.6598,
+      "macro_within_gene_auroc": 0.6974,
+      "macro_within_gene_n_genes": 13,
+      "n": 195,
+      "n_plp": 85,
+      "n_blb": 110,
+      "models": {
+        "AFK_ETD10": {
+          "auroc": 0.6693,
+          "auroc_ci95": [
+            0.5898,
+            0.7469
+          ],
+          "auprc": 0.6477,
+          "auprc_ci95": [
+            0.5399,
+            0.7483
+          ]
+        },
+        "AFK_p_top1": {
+          "auroc": 0.6261,
+          "auroc_ci95": [
+            0.5458,
+            0.7113
+          ],
+          "auprc": 0.5996,
+          "auprc_ci95": [
+            0.4963,
+            0.7064
+          ]
+        },
+        "AlphaMissense": {
+          "auroc": 0.9559,
+          "auroc_ci95": [
+            0.9289,
+            0.9791
+          ],
+          "auprc": 0.9521,
+          "auprc_ci95": [
+            0.9187,
+            0.977
+          ]
+        },
+        "REVEL": {
+          "auroc": 0.9538,
+          "auroc_ci95": [
+            0.921,
+            0.9804
+          ],
+          "auprc": 0.9448,
+          "auprc_ci95": [
+            0.9006,
+            0.9775
+          ]
+        },
+        "ESM1b_neg": {
+          "auroc": 0.9163,
+          "auroc_ci95": [
+            0.872,
+            0.9537
+          ],
+          "auprc": 0.8925,
+          "auprc_ci95": [
+            0.8305,
+            0.9429
+          ]
+        },
+        "CADD_phred": {
+          "auroc": 0.9137,
+          "auroc_ci95": [
+            0.8703,
+            0.9522
+          ],
+          "auprc": 0.9001,
+          "auprc_ci95": [
+            0.8427,
+            0.9447
+          ]
+        }
+      }
+    },
+    "2star_gold__within_ms_idr_lt70": {
+      "n_full_afk": 120,
+      "n_full_plp": 29,
+      "n_full_blb": 91,
+      "afk_etd10_full_auroc": 0.7372,
+      "afk_etd10_full_auroc_ci95": [
+        0.6112,
+        0.8535
+      ],
+      "afk_etd10_full_auprc": 0.5741,
+      "macro_within_gene_auroc": 0.58,
+      "macro_within_gene_n_genes": 5,
+      "n": 116,
+      "n_plp": 28,
+      "n_blb": 88,
+      "models": {
+        "AFK_ETD10": {
+          "auroc": 0.7267,
+          "auroc_ci95": [
+            0.6021,
+            0.8374
+          ],
+          "auprc": 0.5644,
+          "auprc_ci95": [
+            0.3924,
+            0.7428
+          ]
+        },
+        "AFK_p_top1": {
+          "auroc": 0.64,
+          "auroc_ci95": [
+            0.5128,
+            0.7642
+          ],
+          "auprc": 0.4033,
+          "auprc_ci95": [
+            0.2552,
+            0.6025
+          ]
+        },
+        "AlphaMissense": {
+          "auroc": 0.9261,
+          "auroc_ci95": [
+            0.8547,
+            0.9776
+          ],
+          "auprc": 0.8686,
+          "auprc_ci95": [
+            0.7535,
+            0.9518
+          ]
+        },
+        "REVEL": {
+          "auroc": 0.9476,
+          "auroc_ci95": [
+            0.888,
+            0.9897
+          ],
+          "auprc": 0.9072,
+          "auprc_ci95": [
+            0.8174,
+            0.9708
+          ]
+        },
+        "ESM1b_neg": {
+          "auroc": 0.8815,
+          "auroc_ci95": [
+            0.7898,
+            0.947
+          ],
+          "auprc": 0.7083,
+          "auprc_ci95": [
+            0.533,
+            0.8729
+          ]
+        },
+        "CADD_phred": {
+          "auroc": 0.9401,
+          "auroc_ci95": [
+            0.8849,
+            0.9801
+          ],
+          "auprc": 0.8588,
+          "auprc_ci95": [
+            0.7392,
+            0.949
+          ]
+        }
+      }
+    },
+    "1star_all__within_ms_all": {
+      "n_full_afk": 450,
+      "n_full_plp": 160,
+      "n_full_blb": 290,
+      "afk_etd10_full_auroc": 0.626,
+      "afk_etd10_full_auroc_ci95": [
+        0.571,
+        0.6776
+      ],
+      "afk_etd10_full_auprc": 0.5142,
+      "macro_within_gene_auroc": 0.5802,
+      "macro_within_gene_n_genes": 28,
+      "n": 424,
+      "n_plp": 148,
+      "n_blb": 276,
+      "models": {
+        "AFK_ETD10": {
+          "auroc": 0.6219,
+          "auroc_ci95": [
+            0.5655,
+            0.6779
+          ],
+          "auprc": 0.5062,
+          "auprc_ci95": [
+            0.4278,
+            0.5935
+          ]
+        },
+        "AFK_p_top1": {
+          "auroc": 0.5662,
+          "auroc_ci95": [
+            0.5054,
+            0.6281
+          ],
+          "auprc": 0.4399,
+          "auprc_ci95": [
+            0.3665,
+            0.5324
+          ]
+        },
+        "AlphaMissense": {
+          "auroc": 0.9472,
+          "auroc_ci95": [
+            0.924,
+            0.9676
+          ],
+          "auprc": 0.9232,
+          "auprc_ci95": [
+            0.8897,
+            0.9533
+          ]
+        },
+        "REVEL": {
+          "auroc": 0.9443,
+          "auroc_ci95": [
+            0.9203,
+            0.9662
+          ],
+          "auprc": 0.9145,
+          "auprc_ci95": [
+            0.8743,
+            0.9452
+          ]
+        },
+        "ESM1b_neg": {
+          "auroc": 0.9009,
+          "auroc_ci95": [
+            0.8659,
+            0.9319
+          ],
+          "auprc": 0.8462,
+          "auprc_ci95": [
+            0.7904,
+            0.8958
+          ]
+        },
+        "CADD_phred": {
+          "auroc": 0.8763,
+          "auroc_ci95": [
+            0.8387,
+            0.9091
+          ],
+          "auprc": 0.7943,
+          "auprc_ci95": [
+            0.728,
+            0.8581
+          ]
+        }
+      }
+    },
+    "1star_all__within_ms_idr_lt70": {
+      "n_full_afk": 301,
+      "n_full_plp": 54,
+      "n_full_blb": 247,
+      "afk_etd10_full_auroc": 0.6511,
+      "afk_etd10_full_auroc_ci95": [
+        0.5537,
+        0.7431
+      ],
+      "afk_etd10_full_auprc": 0.4048,
+      "macro_within_gene_auroc": 0.6346,
+      "macro_within_gene_n_genes": 13,
+      "n": 286,
+      "n_plp": 51,
+      "n_blb": 235,
+      "models": {
+        "AFK_ETD10": {
+          "auroc": 0.637,
+          "auroc_ci95": [
+            0.535,
+            0.7302
+          ],
+          "auprc": 0.3909,
+          "auprc_ci95": [
+            0.2669,
+            0.5276
+          ]
+        },
+        "AFK_p_top1": {
+          "auroc": 0.5476,
+          "auroc_ci95": [
+            0.4516,
+            0.6396
+          ],
+          "auprc": 0.2571,
+          "auprc_ci95": [
+            0.1712,
+            0.3859
+          ]
+        },
+        "AlphaMissense": {
+          "auroc": 0.9091,
+          "auroc_ci95": [
+            0.8538,
+            0.9539
+          ],
+          "auprc": 0.7665,
+          "auprc_ci95": [
+            0.6483,
+            0.8651
+          ]
+        },
+        "REVEL": {
+          "auroc": 0.9177,
+          "auroc_ci95": [
+            0.8658,
+            0.9591
+          ],
+          "auprc": 0.7973,
+          "auprc_ci95": [
+            0.6903,
+            0.8847
+          ]
+        },
+        "ESM1b_neg": {
+          "auroc": 0.8532,
+          "auroc_ci95": [
+            0.789,
+            0.9078
+          ],
+          "auprc": 0.6057,
+          "auprc_ci95": [
+            0.4691,
+            0.7373
+          ]
+        },
+        "CADD_phred": {
+          "auroc": 0.8743,
+          "auroc_ci95": [
+            0.8231,
+            0.9216
+          ],
+          "auprc": 0.6237,
+          "auprc_ci95": [
+            0.4762,
+            0.756
+          ]
+        }
+      }
+    }
+  },
+  "tier_ladder": {
+    "2star_gold": [
+      {
+        "tier": "very low",
+        "n_plp": 17,
+        "n_blb": 29,
+        "n_total": 46,
+        "path_frac": 0.3696,
+        "median_plddt": 38.89,
+        "median_rsa": 0.5435
+      },
+      {
+        "tier": "low",
+        "n_plp": 15,
+        "n_blb": 33,
+        "n_total": 48,
+        "path_frac": 0.3125,
+        "median_plddt": 37.81,
+        "median_rsa": 0.551
+      },
+      {
+        "tier": "medium",
+        "n_plp": 22,
+        "n_blb": 35,
+        "n_total": 57,
+        "path_frac": 0.386,
+        "median_plddt": 54.25,
+        "median_rsa": 0.5615
+      },
+      {
+        "tier": "high",
+        "n_plp": 12,
+        "n_blb": 10,
+        "n_total": 22,
+        "path_frac": 0.5455,
+        "median_plddt": 76.5,
+        "median_rsa": 0.4315
+      },
+      {
+        "tier": "very high",
+        "n_plp": 28,
+        "n_blb": 6,
+        "n_total": 34,
+        "path_frac": 0.8235,
+        "median_plddt": 56.48,
+        "median_rsa": 0.6214
+      }
+    ],
+    "1star_all": [
+      {
+        "tier": "very low",
+        "n_plp": 28,
+        "n_blb": 70,
+        "n_total": 98,
+        "path_frac": 0.2857,
+        "median_plddt": 38.19,
+        "median_rsa": 0.5858
+      },
+      {
+        "tier": "low",
+        "n_plp": 30,
+        "n_blb": 82,
+        "n_total": 112,
+        "path_frac": 0.2679,
+        "median_plddt": 35.94,
+        "median_rsa": 0.5989
+      },
+      {
+        "tier": "medium",
+        "n_plp": 42,
+        "n_blb": 92,
+        "n_total": 134,
+        "path_frac": 0.3134,
+        "median_plddt": 41.53,
+        "median_rsa": 0.6081
+      },
+      {
+        "tier": "high",
+        "n_plp": 22,
+        "n_blb": 26,
+        "n_total": 48,
+        "path_frac": 0.4583,
+        "median_plddt": 43.75,
+        "median_rsa": 0.6032
+      },
+      {
+        "tier": "very high",
+        "n_plp": 38,
+        "n_blb": 20,
+        "n_total": 58,
+        "path_frac": 0.6552,
+        "median_plddt": 52.09,
+        "median_rsa": 0.6052
+      }
+    ]
+  },
+  "logo_sensitivity": {
+    "2star_all_cytosolic_vh": {
+      "min_logo_or": 4.0227,
+      "max_logo_p": 0.0011999,
+      "most_influential_gene": "RAF1"
+    },
+    "2star_idr_lt70_vh": {
+      "min_logo_or": 12.3283,
+      "max_logo_p": 4.5689e-06,
+      "most_influential_gene": "CCND2"
+    }
+  },
+  "cgc_adjacent_sensitivity": {
+    "excluded_cgc_adjacent_genes": [
+      "AKT3",
+      "ATRX",
+      "CARD11",
+      "CCND2",
+      "CREBBP",
+      "DDX3X",
+      "EP300",
+      "FLNA",
+      "KMT2A",
+      "KMT2D",
+      "LZTR1",
+      "MECOM",
+      "MTOR",
+      "NOTCH1",
+      "NSD1",
+      "PIK3CD",
+      "PIK3R2",
+      "PTPN11",
+      "RAF1",
+      "RIT1",
+      "SETBP1",
+      "SHOC2",
+      "SMAD3",
+      "SOS1",
+      "SOS2",
+      "STAT3",
+      "TGFBR1",
+      "TGFBR2",
+      "TSC1",
+      "TSC2"
+    ],
+    "2star_all_cytosolic_vh": {
+      "n": 734,
+      "plp_pos": 16,
+      "blb_pos": 4,
+      "or": 3.5158,
+      "ci95": [
+        1.1177,
+        14.5726
+      ],
+      "fisher_p": 0.021576
+    },
+    "2star_idr_lt70_vh": {
+      "n": 272,
+      "plp_pos": 10,
+      "blb_pos": 3,
+      "or": 16.2879,
+      "ci95": [
+        3.9233,
+        94.3433
+      ],
+      "fisher_p": 8.05e-06
+    },
+    "2star_within_ms_vh": {
+      "n": 142,
+      "plp_pos": 16,
+      "blb_pos": 4,
+      "or": 5.3846,
+      "ci95": [
+        1.5926,
+        23.1784
+      ],
+      "fisher_p": 0.002986
+    }
+  },
+  "shortlist_counts": {
+    "total_variants": 20,
+    "unique_genes": 19,
+    "tier1_high_concordance": 17,
+    "tier2_exploratory": 3,
+    "idr_plddt_lt_70": 16,
+    "ordered_surface_plddt_ge_70": 4,
+    "am_blindspot_lt_0564": 12,
+    "am_unscored_in_dbnsfp": 2,
+    "dual_concordant_am_ge_0564": 6,
+    "gnomad_v4_absent_ac0": 13,
+    "uniprot_unannotated_ptm": 13,
+    "uniprot_curated_ptm_novel_allele": 7,
+    "acmg_sf32_genes_variants": 6,
+    "dual_track_cis_flagged": 2,
+    "adjacent_st_within_2aa_count": 14,
+    "min_etd10": 3.18,
+    "max_etd10": 4.19,
+    "min_rsa": 0.242,
+    "max_rsa": 0.854,
+    "median_rsa": 0.549,
+    "median_plddt": 41.6
+  }
+}

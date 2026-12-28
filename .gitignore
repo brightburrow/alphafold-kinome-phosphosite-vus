@@ -1,0 +1,10 @@
+scratch/
+.licenses/
+.DS_Store
+__pycache__/
+*.pyc
+*.aux
+*.bbl
+*.blg
+*.log
+*.out

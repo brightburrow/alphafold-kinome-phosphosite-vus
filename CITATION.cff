@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, shortlist, or bench-ready validation protocols, please cite this release and the upstream AlphaFold Kinome publication (Basu et al., 2026)."
+title: "Calibrated AlphaFold Kinome Prioritization of 20 Never-Assayed Germline Mendelian Phosphosite-Abolishing VUS Across 19 Non-Oncology Disease Genes"
+type: software
+authors:
+  - name: "BrightBurrow Labs"
+    email: "research@brightburrowlabs.com"
+    website: "https://brightburrowlabs.com"
+version: "1.0.0"
+date-released: "2026-12-28"
+url: "https://brightburrowlabs.com"
+license: "MIT"
+keywords:
+  - AlphaFold Kinome
+  - phosphorylation
+  - ClinVar VUS
+  - Mendelian disease
+  - intrinsically disordered regions
+  - translational genomics
+  - AlphaMissense
+  - kinase-substrate prediction
+references:
+  - type: article
+    title: "Structure-based prediction of kinase signalling across evolution"
+    authors:
+      - family-names: "Basu"
+        given-names: "S."
+    year: 2026
+    doi: "10.64898/2026.12.10.772706"

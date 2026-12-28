@@ -1,0 +1,227 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{natbib}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Calibrated AlphaFold Kinome Prioritization of 20 Never-Assayed Germline Mendelian Phosphosite-Abolishing VUS Across 19 Non-Oncology Disease Genes},
+  pdfauthor={BrightBurrow Labs}
+}
+
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{Calibrated AlphaFold Kinome Prioritization of 20 Never-Assayed Germline Mendelian Phosphosite-Abolishing Variants of Uncertain Significance Across 19 Non-Oncology Disease Genes}}
+
+\author{
+  \textbf{BrightBurrow Labs}\\
+  \small \texttt{research@brightburrowlabs.com} \quad|\quad \url{https://brightburrowlabs.com}
+}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mass-spectrometry phosphoproteomics has cataloged hundreds of thousands of human serine and threonine phosphorylation sites, yet naively flagging germline missense variants that abolish mass-spectrometry-indexed phosphosites is paradoxically \emph{depleted} for clinical pathogenicity because bulk phosphoproteomics disproportionately samples benign-tolerant surface loops. Here we present an empirical, gene-identity-aware calibration of \textbf{AlphaFold Kinome (AFK)} \citep{basu2026afk} across \textbf{323 non-oncology germline Mendelian disease proteins} (3,303 canonical-verified GRCh38 ClinVar Ser/Thr missense controls, applying a 111-gene oncology/CGC exclusion list; 100\% AlphaFold DB per-residue pLDDT and Shrake--Rupley 3D relative solvent accessibility [RSA] across all 913 $\ge 2\star$ and 2,079 $\ge 1\star$ cytosolic/nuclear abolishing controls, and 3,020/3,303 [91.4\%] across all controls including non-cytosolic strata). Across 913 gold-standard ($\ge 2\star$) cytosolic/nuclear direct phosphosite-abolishing controls ($\text{S/T}\to\text{non-S/T/D/E}$), raw mass-spectrometry phosphosite membership shows depletion ($\text{OR}=0.77$, exact conditional 95\% CI $[0.56,1.07]$, $p=0.114$; within-gene Cochran--Mantel--Haenszel $\text{CMH OR}=0.52$, $p=0.0133$; expanded $\ge 1\star$ $n=2{,}079$: $\text{OR}=0.63$, $p=2.21\times 10^{-5}$, $\text{CMH OR}=0.46$, $p=6.81\times 10^{-6}$). Gating strictly on \textbf{AFK \texttt{very high}} site trust ($\text{ETD@10}\ge 2.75$) inverts this paradox into strong pathogenic enrichment overall ($\text{OR}=4.83$, exact 95\% CI $[1.93, 14.38]$, $p=1.51\times 10^{-4}$, $\text{PPV}=82.4\%$; leave-one-gene-out minimum $\text{OR}=4.02$, maximum $p=1.20\times 10^{-3}$) and within mass-spectrometry-indexed sites ($\text{OR}=7.57$, $[2.85,23.33]$, $p=2.56\times 10^{-6}$; macro within-gene $\text{AUROC}=0.6974$ across 13 paired genes), where pathogenic fraction dips slightly from \texttt{very low} ($37.0\%$) to \texttt{low} ($31.3\%$) before climbing monotonically through \texttt{medium} ($38.6\%$) and \texttt{high} ($54.5\%$) to \texttt{very high} ($82.4\%$) while median 3D exposure stays elevated ($\text{RSA}=0.621$). Critically, inside \textbf{intrinsically disordered and flexible regulatory loops ($\text{pLDDT}<70$)}---the structural regime excluded by prior structured-only ($\text{pLDDT}\ge 70$) oncology screens---AFK \texttt{very high} reaches $\text{OR}=16.81$ ($[5.45,60.93]$, $p=1.69\times 10^{-8}$; $15/68$ P/LP vs.\ $5/302$ B/LB; $\text{OR}=18.43$ within disordered MS sites, full $n=120$ $\text{ETD@10 AUROC}=0.7372$, complete-case $n=116$ $\text{AUROC}=0.7267$). In multivariable logistic regression adjusting simultaneously for AlphaMissense, continuous pLDDT, 3D RSA, and an empirical-Bayes leave-one-out gene pathogenic prior, binary AFK \texttt{very high} retains independent signal across all 6/6 strata ($\ge 2\star$ all cytosolic $\text{Adj.\ OR}=9.41$, $p=4.74\times 10^{-3}$, gene-clustered SE $p=2.40\times 10^{-3}$; $\ge 2\star$ IDR $\text{Adj.\ OR}=8.11$, $p=4.07\times 10^{-2}$, clustered $p=4.35\times 10^{-2}$; $\ge 1\star$ IDR $\text{Adj.\ OR}=4.21$, $p=1.98\times 10^{-2}$), whereas linear $\text{ETD@10}$ is significant in only 1/6 strata, reflecting sharp thresholding at $\text{ETD@10}\ge 2.75$; within-gene CMH tests are directionally concordant but underpowered ($0/38$ at $p<0.05$) due to sparse doubly-informative genes. Twin $\ge 1\star$ mechanistic negative controls (non-cytosolic extracellular/transmembrane abolitions, $n=956$, $\text{OR}=0.29$; non-abolishing $\text{S}\leftrightarrow\text{T}$ and phosphomimetic $\text{D/E}$ substitutions, $n=203$, $\text{OR}=0.70$) confirm zero false enrichment. Applying these calibrated gates to 17,310 canonical-verified pure ClinVar germline VUS alongside live gnomAD v4 all-ancestry rarity ($\text{max AF}<10^{-4}$), 3D exposure ($\text{RSA}\ge 0.20$), Dual-Track \emph{cis}/\emph{trans} kinase separation, ghost-kinase filtering, human Reactome (\texttt{R-HSA-*})/STRING (\texttt{9606})/UniProt concordance, and a five-check zero-prior-art purge surfaces \textbf{20 never-assayed phosphosite-abolishing VUS across 19 non-oncology Mendelian genes} (17 Tier-1 high-concordance, 3 Tier-2 exploratory; 16/20 in $\text{pLDDT}<70$ loops, 14/20 missed or unscored by AlphaMissense, 13/20 absent from gnomAD v4, 6/20 in ACMG SF v3.2 genes), each paired with a bench-ready 1-week recombinant kinase and synthetic peptide protocol. All outputs represent computational molecular hypotheses prioritized for preclinical wet-lab testing under AlphaFold Kinome's non-commercial \texttt{CC BY-NC 4.0} license and are not clinical diagnoses.
+\end{abstract}
+
+\section{Introduction}
+Variants of Uncertain Significance (VUS) represent the dominant interpretive bottleneck in clinical Mendelian sequencing \citep{richards2015acmg,landrum2020clinvar}. Although modern proteome-wide missense predictors such as AlphaMissense \citep{cheng2023alphamissense}, REVEL \citep{ioannidis2016revel}, and ESM1b \citep{brandes2023esm1b} achieve high discrimination across rigid, evolutionarily conserved structural cores, two translational gaps persist for clinical wet labs: (i) reduced sensitivity and calibration drift inside \textbf{intrinsically disordered regions (IDRs; AlphaFold DB $\text{pLDDT}<70$)} where short linear motifs and post-translational modification switches reside, and (ii) a lack of \textbf{actionable enzymatic hypotheses} telling a biochemistry lab \emph{which} upstream enzyme to assay to generate ACMG/AMP \texttt{PS3} functional evidence.
+
+The December 2026 release of \textbf{AlphaFold Kinome (AFK)} \citep{basu2026afk}---an AlphaFold 3-derived 3D structural predictor spanning 548,045 eukaryotic pSer/pThr phosphosites and 1,303 Ser/Thr kinases---addresses the second gap directly by predicting calibrated pairwise phosphorylation probabilities $P(k,s)$ and a site-level trust score $\text{ETD@10}(s)=\sum_{r=1}^{10} P(k_{(r)},s)$ that separates genuine kinase substrates from mass-spectrometry noise \citep{ochoa2020nbt,johnson2023nature}. Immediately following AFK's release, several independent community audits and domain studies emerged on Zenodo: \citet{duarte2026kinomevus} built \emph{Kinome-VUS Lab} covering 100 oncology and kinome genes with somatic TCGA/MSK-IMPACT clonal selection analyses and an explicit structured-domain gate ($\text{pLDDT}\ge 70$ plus $<8\,\text{\AA}$ spatial contacts); \citet{hsieh2026cdl006} (\emph{CDL-006 v2.2}) quantified AFK's pervasive \emph{cis}-autophosphorylation self-assignment bias ($65.09\%$ on \texttt{high}/\texttt{very high} kinase sites) and introduced Dual-Track external kinase reporting; \citet{atanoff2026surrogate} distilled AFK into a fast ESM-2 surrogate; and \citet{garibaldi2026brca} audited AFK on CPTAC breast cancer proteomes, highlighting tissue-restricted ``ghost kinases'' (such as brain-enriched \texttt{CAMK2A}) and obligate-cofactor or priming blind spots. Concurrently, \citet{harrizi2026genenull} (\emph{genenull}) demonstrated that pooled ClinVar missense benchmarks can be severely confounded by gene-level label mix alone (reaching global $\text{AUROC}=0.921$ using only gene pathogenic fraction).
+
+Building explicitly upon---and strictly separated from---these prior works, we isolate three distinct contributions:
+\begin{enumerate}
+  \item \textbf{Non-Oncology Germline Mendelian Focus:} We apply a 111-gene somatic and hereditary oncology blocklist, calibrating AFK strictly across 323 AFK-covered germline Mendelian disease proteins spanning neurodevelopmental, cardiomyopathy/arrhythmia, channelopathy, neuromuscular, RASopathy, metabolic, and skeletal syndromes, and verify robustness after additionally excluding 30 dual germline-Mendelian / CGC-adjacent signaling genes.
+  \item \textbf{Disorder-Stratified, Confounder-Controlled, and Negative-Control-Audited Calibration:} Rather than gating out $\text{pLDDT}<70$, we explicitly evaluate AFK inside disordered loops ($\text{pLDDT}<70$ and $<50$) vs.\ ordered domains ($\text{pLDDT}\ge 70$) and surface-exposed ($\text{RSA}\ge 0.20$) vs.\ buried ($\text{RSA}<0.20$) residues, report exact conditional 95\% CIs, within-gene CMH tests (with doubly-informative gene counts), macro within-gene AUROC, all 12 empirical-Bayes leave-one-out gene-prior multivariable logistic regression models (with gene-clustered robust SEs), leave-one-gene-out (LOGO) sensitivity, and twin mechanistic negative controls (non-cytosolic topology and non-abolishing $\text{S}\leftrightarrow\text{T}$ / phosphomimetic $\text{D/E}$ substitutions).
+  \item \textbf{Zero-Prior-Art, Bench-Ready Translational Shortlist:} Applying our empirically calibrated thresholds with live gnomAD v4 all-ancestry rarity ($\text{max AF}<10^{-4}$), Dual-Track \emph{cis}/\emph{trans} kinase separation, ghost-kinase filtering (e.g., removing retinal-specific \texttt{GRK1} on \texttt{SLC19A2}), human Reactome (\texttt{R-HSA-*})/STRING (\texttt{9606})/UniProt concordance, and a strict five-check zero-prior-art audit, we deliver 20 never-assayed germline ClinVar VUS across 19 Mendelian genes together with exact synthetic WT/mutant peptide (19$\times$ 15-mer plus C-terminal 9-mer / N-extended 15-mer for \texttt{TPM1 S283Y}) and recombinant Ser/Thr kinase validation protocols.
+\end{enumerate}
+
+\section{Methods}
+
+\subsection{Non-Oncology Germline Mendelian Cohort and Canonical Sequence Verification}
+From the GRCh38 ClinVar \nolinkurl{variant_summary.txt.gz} snapshot (SHA-256 \nolinkurl{7b4da8d74cd17a...58fe9b2}, retrieved December 27, 2026) \citep{landrum2020clinvar}, we constructed a genome-wide non-oncology germline Mendelian gene panel by taking the union of a 147-gene curated Mendelian seed list (reduced to 145 after removing two seed-panel overlaps, \texttt{CTNNB1} and \texttt{SMAD4}) and all genome-wide human genes harboring at least one $\ge 2\star$ Pathogenic/Likely Pathogenic (P/LP) and at least one $\ge 2\star$ Benign/Likely Benign (B/LB) Ser/Thr missense SNV outside a 111-gene somatic and hereditary oncology/CGC predisposition blocklist (including \texttt{TP53}, \texttt{BRCA1/2}, \texttt{CTNNB1}, \texttt{SMAD4}, \texttt{PTEN}, \texttt{APC}, \texttt{BRAF}, \texttt{KRAS}, \texttt{PIK3CA}, and \texttt{ERBB2}). Canonical human reviewed Swiss-Prot sequences, subcellular localization comments, curated \texttt{MOD\_RES} phosphosites, and transmembrane/topological domain spans were resolved via UniProtKB \citep{uniprot2023} ($n=404$ genes). Dual germline-Mendelian signaling genes whose primary phenotypes are Mendelian neurodevelopmental, RASopathy, or aortopathy syndromes yet appear in COSMIC CGC or ACMG cancer groupings (notably \texttt{TSC2}, \texttt{MTOR}, \texttt{TGFBR1}, \texttt{TGFBR2}; plus \texttt{RAF1}, \texttt{PTPN11}, \texttt{CCND2}, \texttt{DDX3X} in calibration) are disclosed explicitly and tested in a 30-gene CGC-adjacent-free sensitivity analysis.
+
+Every GRCh38 ClinVar single-nucleotide missense variant substituting wild-type Ser or Thr (\texttt{p.Ser<pos><alt>} or \texttt{p.Thr<pos><alt>}, excluding synonymous and invalid \texttt{ref==alt} entries) was strictly verified against the canonical UniProt sequence ($\text{WT\_AA} = \text{seq}[\text{pos}-1]$), scrubbing 3,504 isoform-mismatched HGVS strings before modeling. Variants were partitioned into \textbf{direct phosphosite-abolishing} substitutions ($\text{S/T}\to\text{non-S/T/D/E}$) vs.\ \textbf{non-abolishing} substitutions (conservative $\text{S}\leftrightarrow\text{T}$ and phosphomimetic $\text{S/T}\to\text{D/E}$), and classified by UniProt topology into \textbf{cytosolic/nuclear-accessible} vs.\ \textbf{non-cytosolic} (extracellular, lumenal, transmembrane, signal/propeptide, or purely secreted/lumenal). Note that 21 $\ge 2\star$ mitochondrial-matrix control variants (0 AFK \texttt{very high}) remained in the Phase 1 cytosolic/nuclear class via UniProt topological-domain fallback, whereas Phase 2 VUS screening explicitly excluded strictly mitochondrial/peroxisomal-matrix enzymes.
+
+\subsection{AlphaFold Kinome, AlphaFold DB 3D Geometry, and Baseline Scoring}
+Live human AlphaFold Kinome predictions ($\text{ETD@10}$, \texttt{confidence\_tier} with human lower cutoffs \texttt{low}=1.25, \texttt{medium}=1.75, \texttt{high}=2.25, \texttt{very high}=2.75, pairwise $P(k,s)$, and top-10 kinases) were fetched via the official AFK API wrapper across all panel proteins $\le 2{,}700\,\text{aa}$ ($323/404$ proteins returned 6,684 scored pSer/pThr sites; 81 proteins were absent from AFK: 27 exceeding $>2{,}700\,\text{aa}$ monomer length limits and 54 $\le 2{,}700\,\text{aa}$ lacking AFK/EPSD-indexed sites). For all AFK-covered proteins with cytosolic controls or shortlisted VUS ($n=287$ structures), full-length AlphaFold DB mmCIF models \citep{jumper2021alphafold,varadi2024afdb} were retrieved to extract per-residue $\text{C}\alpha$ pLDDT and compute exact 3D Shrake--Rupley solvent-accessible surface area (probe radius $1.40\,\text{\AA}$, 100 sphere points; BioPython \texttt{Bio.PDB.SASA}), normalized to relative solvent accessibility $\text{RSA}=\min(1,\text{SASA}/\text{maxASA})$ using \citet{tien2013maxasa} theoretical maxima ($\text{Ser}=155.0\,\text{\AA}^2$, $\text{Thr}=172.0\,\text{\AA}^2$). This yields 100\% pLDDT/RSA coverage across all $913$ $\ge 2\star$ and $2{,}079$ $\ge 1\star$ cytosolic/nuclear abolishing controls ($3{,}020/3{,}303 = 91.4\%$ overall; 283 non-cytosolic controls were unmodeled). Baseline predictors (AlphaMissense, REVEL, ESM1b, CADD v1.7 Phred) were batch-retrieved on GRCh38 via \texttt{myvariant.info}/dbNSFP.
+
+\subsection{Statistical Calibration and Confounder Controls}
+All Phase 1 calibration statistics were pre-specified prior to VUS selection. For each $2\times 2$ stratum, we computed two-sided Fisher's exact odds ratios and $p$-values paired with \textbf{exact conditional 95\% confidence intervals} (\texttt{scipy.stats.contingency.odds\_ratio(..., kind="conditional")}), within-gene Cochran--Mantel--Haenszel (CMH) odds ratios reporting both total y-paired genes and doubly-informative genes ($m_1>0, m_0>0$), continuous AUROC/AUPRC with 1,000$\times$ bootstrap 95\% CIs (\texttt{seed=42}), and macro-averaged within-gene AUROC across genes carrying both P/LP and B/LB MS-indexed controls. To test independent AFK signal beyond general predictors and gene-identity confounding \citep{harrizi2026genenull}, we fit all 12 pre-specified multivariable logistic regression models (6 binary AFK \texttt{very high}, 6 continuous $\text{ETD@10}$) with both standard and gene-clustered robust standard errors:
+\begin{equation}
+\operatorname{logit} P(y_i = 1) = \beta_0 + \beta_{\text{AFK}}\,x_{\text{AFK},i} + \beta_{\text{AM}}\,\text{AM}_i + \beta_{\text{pLDDT}}\,\text{pLDDT}_i + \beta_{\text{RSA}}\,\text{RSA}_i + \beta_{\text{gene}}\,\hat{\pi}_{g(i),-i},
+\end{equation}
+where $\hat{\pi}_{g(i),-i} = (\sum_{j \in g(i), j\neq i} y_j + 5\bar{y})/(n_{g(i)} - 1 + 5)$ is an empirical-Bayes shrunk leave-one-out gene pathogenic prior. Leave-one-gene-out (LOGO) and 30-gene CGC-adjacent-free sensitivity analyses verified robustness against single-gene and dual-oncology drivers.
+
+\subsection{VUS Screening, Dual-Track Kinase Filtering, Rarity, and Zero-Prior-Art Audit}
+Pure ClinVar \texttt{Uncertain significance} ($\ge 1\star$, zero conflicting interpretations) SNVs across the 323 AFK-covered proteins ($n=17{,}310$) were filtered sequentially on: (1) direct phosphosite abolition ($\text{non-S/T/D/E}$, $n=15{,}206$); (2) cytosolic/nuclear topology ($n=11{,}836$); (3) AFK-indexed site ($n=2{,}898$); (4) AFK \texttt{very high} ($\text{ETD@10}\ge 2.75$, $n=300$); (5) pre-screened rarity and exclusion of strictly mitochondrial/peroxisomal-matrix enzymes ($n=264$); (6) zero same-codon $\ge 1\star$ ClinVar B/LB abolishing collisions (scrubbing 8 benign-tolerant codons, leaving $n=256$); and (7) Dual-Track external \emph{trans} kinase separation per \citet{hsieh2026cdl006} requiring $P_{\text{ext1}}\ge 0.42$ (168 unique sites; top 80 queued for full prior-art vetting).
+
+Each queued allele underwent an automated five-check prior-art audit across (i) ClinVar submission XML (\texttt{citation\_references} and curator notes), (ii) PubMed, (iii) Europe PMC Open Access full text, (iv) OpenAlex title/abstract exact-token matching across single-letter, three-letter, cDNA HGVS, and rsID aliases, and (v) initiator-Met-1 offset (\texttt{pos-1}, plus \texttt{pos-8} for human/mouse \texttt{FOXG1}) queries ($53/80$ purged; $27$ strict zero-prior-art survivors). Survivors were verified against live \textbf{gnomAD v4} (\texttt{gnomad\_r4}) \citep{chen2024gnomad} requiring $\text{AF}<10^{-4}$ and $\text{FAF}_{95}<10^{-4}$ across \emph{every} exome and genome ancestry subpopulation (dropping \texttt{NEFL S502F}, South Asian $\text{AF}=1.36\times 10^{-4}$), 3D exposure ($\text{RSA}\ge 0.20$, dropping buried \texttt{CREBBP T1137N}, $\text{RSA}=0.140$), kinase tissue-specificity gating (dropping \texttt{SLC19A2 T495N}, whose top kinase \texttt{GRK1} is retinal-specific), and human \emph{in vivo} concordance via STRING v12 (\emph{Homo sapiens} TaxID \texttt{9606}) \citep{szklarczyk2023string}, strict \emph{Homo sapiens} (\texttt{R-HSA-*}) deduplicated Reactome pathway co-membership \citep{milacic2024reactome}, or curated UniProt \texttt{MOD\_RES} (dropping four unsupported leads: \texttt{ABCA3 S845N}, \texttt{DES S266P}, \texttt{SATB2 S361F}, and \texttt{MVK T82A}), yielding our final vetted shortlist of \textbf{20 VUS across 19 genes}, explicitly stratified into \textbf{17 Tier-1 High-Concordance} and \textbf{3 Tier-2 Exploratory} hypotheses (\texttt{BICD2 S30C}, \texttt{SLC29A3 S280C}, \texttt{PCDH19 S758R}, whose sole \emph{in vivo} links are low-confidence STRING or broad umbrella Reactome terms).
+
+\section{Results}
+
+\subsection{Phase 1 Empirical Calibration: The MS Phosphosite Paradox and IDR Signal}
+Table~\ref{tab:calibration} and Figure~\ref{fig:cal} summarize our offline-reproducible Phase 1 benchmark across 3,303 canonical-verified ClinVar controls ($913$ $\ge 2\star$ gold and $2{,}079$ $\ge 1\star$ cytosolic/nuclear abolishing controls, all with 100\% AFDB pLDDT and Shrake--Rupley 3D RSA coverage).
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Phase 1 empirical calibration of AlphaFold Kinome across 323 non-oncology germline Mendelian proteins.} All metrics are deterministically reproduced from frozen \texttt{data/calibration\_clinvar\_st\_controls.parquet} ($\max|\Delta|=0.00$). 95\% CIs are exact conditional intervals consistent with Fisher's exact test. CMH: within-gene Cochran--Mantel--Haenszel stratified OR with doubly-informative gene count ($d_g$); non-significant CMH ORs ($p\ge 0.05$) are intentionally unbolded.}
+\label{tab:calibration}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Cohort / Stratum} & \textbf{Feature} & \textbf{P/LP+} & \textbf{B/LB+} & \textbf{PPV} & \textbf{OR (Exact 95\% CI)} & \textbf{Fisher $p$} & \textbf{CMH OR ($d_g$)} & \textbf{CMH $p$} \\
+\midrule
+$\ge 2\star$ All Cyto ($n=913$) & Any MS-indexed site & $94/460$ ($20.4\%$) & $113/453$ ($24.9\%$) & $45.4\%$ & $0.77$ $[0.56,1.07]$ & $1.14\times 10^{-1}$ & $\mathbf{0.52}$ (72) & $\mathbf{1.33\times 10^{-2}}$ \\
+$\ge 2\star$ All Cyto ($n=913$) & UniProt \texttt{MOD\_RES} & $26/460$ ($5.7\%$) & $9/453$ ($2.0\%$) & $74.3\%$ & $2.96$ $[1.32,7.25]$ & $5.14\times 10^{-3}$ & $1.64$ (10) & $6.35\times 10^{-1}$ \\
+$\ge 2\star$ All Cyto ($n=913$) & AFK High+VH ($\ge 2.25$) & $40/460$ ($8.7\%$) & $16/453$ ($3.5\%$) & $71.4\%$ & $2.60$ $[1.40,5.05]$ & $1.34\times 10^{-3}$ & $1.37$ (23) & $6.89\times 10^{-1}$ \\
+$\ge 2\star$ All Cyto ($n=913$) & \textbf{AFK Very High ($\ge 2.75$)} & $28/460$ ($6.1\%$) & $6/453$ ($1.3\%$) & $\mathbf{82.4\%}$ & $\mathbf{4.83}$ $[1.93,14.38]$ & $\mathbf{1.51\times 10^{-4}}$ & $3.83$ (12) & $1.47\times 10^{-1}$ \\
+$\ge 2\star$ Within MS ($n=207$) & AFK High+VH & $40/94$ ($42.6\%$) & $16/113$ ($14.2\%$) & $71.4\%$ & $4.49$ $[2.20,9.37]$ & $7.67\times 10^{-6}$ & $\infty$ (6) & $5.15\times 10^{-2}$ \\
+$\ge 2\star$ Within MS ($n=207$) & \textbf{AFK Very High} & $28/94$ ($29.8\%$) & $6/113$ ($5.3\%$) & $\mathbf{82.4\%}$ & $\mathbf{7.57}$ $[2.85,23.33]$ & $\mathbf{2.56\times 10^{-6}}$ & $\infty$ (5) & $9.27\times 10^{-2}$ \\
+$\ge 2\star$ Surface $\text{RSA}\ge 0.20$ ($n=612$) & \textbf{AFK Very High} & $22/199$ ($11.1\%$) & $6/413$ ($1.5\%$) & $78.6\%$ & $\mathbf{8.43}$ $[3.23,25.77]$ & $\mathbf{3.99\times 10^{-7}}$ & $4.81$ (7) & $3.02\times 10^{-1}$ \\
+$\ge 2\star$ Ordered $\text{pLDDT}\ge 70$ ($n=543$) & AFK High+VH & $23/392$ ($5.9\%$) & $3/151$ ($2.0\%$) & $88.5\%$ & $3.08$ $[0.91,16.21]$ & $7.15\times 10^{-2}$ & $1.51$ (7) & $1.00$ \\
+$\ge 2\star$ \textbf{IDR $\text{pLDDT}<70$ ($n=370$)} & \textbf{AFK Very High} & $15/68$ ($22.1\%$) & $5/302$ ($1.7\%$) & $75.0\%$ & $\mathbf{16.81}$ $[5.45,60.93]$ & $\mathbf{1.69\times 10^{-8}}$ & $2.00$ (2) & $1.00$ \\
+$\ge 2\star$ \textbf{MS $\cap$ IDR $<70$ ($n=120$)} & \textbf{AFK Very High} & $15/29$ ($51.7\%$) & $5/91$ ($5.5\%$) & $75.0\%$ & $\mathbf{18.43}$ $[5.16,72.79]$ & $\mathbf{1.29\times 10^{-7}}$ & $\infty$ (1) & $7.24\times 10^{-1}$ \\
+\midrule
+$\ge 1\star$ All Cyto ($n=2{,}079$) & Any MS-indexed site & $160/923$ ($17.3\%$) & $290/1156$ ($25.1\%$) & $35.6\%$ & $0.63$ $[0.50,0.78]$ & $2.21\times 10^{-5}$ & $\mathbf{0.46}$ (113) & $\mathbf{6.81\times 10^{-6}}$ \\
+$\ge 1\star$ \textbf{IDR $\text{pLDDT}<70$ ($n=983$)} & \textbf{AFK Very High} & $20/154$ ($13.0\%$) & $16/829$ ($1.9\%$) & $55.6\%$ & $\mathbf{7.58}$ $[3.62,16.03]$ & $\mathbf{1.97\times 10^{-8}}$ & $2.95$ (14) & $3.25\times 10^{-1}$ \\
+$\ge 1\star$ \textbf{MS $\cap$ IDR $<70$ ($n=301$)} & \textbf{AFK Very High} & $20/54$ ($37.0\%$) & $16/247$ ($6.5\%$) & $55.6\%$ & $\mathbf{8.49}$ $[3.74,19.24]$ & $\mathbf{3.92\times 10^{-8}}$ & $2.02$ (8) & $6.31\times 10^{-1}$ \\
+\midrule
+\textbf{Neg Ctrl 1 ($\ge 1\star$):} Non-Cyto ($n=956$) & AFK High+VH & $2/740$ ($0.3\%$) & $2/216$ ($0.9\%$) & $50.0\%$ & $0.29$ $[0.02,4.03]$ & $2.22\times 10^{-1}$ & $0.80$ (3) & $1.00$ \\
+\textbf{Neg Ctrl 2 ($\ge 1\star$):} Non-Abol.\ ($n=203$) & AFK High+VH & $3/56$ ($5.4\%$) & $11/147$ ($7.5\%$) & $21.4\%$ & $0.70$ $[0.12,2.80]$ & $7.62\times 10^{-1}$ & $\infty$ (0) & $1.00$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Three mechanistic findings anchor our operational threshold ($\text{AFK Very High}$, $\text{ETD@10}\ge 2.75$):
+\begin{enumerate}
+  \item \textbf{Inversion of the MS Phosphosite Paradox:} Simply annotating a Ser/Thr residue as phosphorylated by mass spectrometry is depleted for germline pathogenicity ($\ge 2\star$ $\text{CMH OR}=0.52$, $p=0.0133$; $\ge 1\star$ $\text{CMH OR}=0.46$, $p=6.81\times 10^{-6}$). Within MS-indexed sites ($n=207$ $\ge 2\star$), AFK separates noisy passenger sites from constrained kinase switches: pathogenic fraction dips modestly from \texttt{very low} ($37.0\%$, $17/46$) to \texttt{low} ($31.3\%$, $15/48$) before climbing monotonically through \texttt{medium} ($38.6\%$, $22/57$) and \texttt{high} ($54.5\%$, $12/22$) to \textbf{$82.4\%$ (\texttt{very high}, $28/34$)}, while median 3D exposure remains elevated ($\text{RSA}=0.621$) and median pLDDT stays disordered ($56.5$) (Figure~\ref{fig:cal}A). Macro-averaged within-gene AUROC across the 13 genes containing both P/LP and B/LB $\ge 2\star$ MS-indexed controls is $0.6974$.
+  \item \textbf{Strongest Enrichment in Disordered Loops ($\text{pLDDT}<70$) and Robustness to Single-Gene or CGC Drivers:} Inside $\text{pLDDT}<70$ IDRs, AFK \texttt{very high} yields $\text{OR}=16.81$ ($p=1.69\times 10^{-8}$) on $\ge 2\star$ controls and $\text{OR}=7.58$ ($p=1.97\times 10^{-8}$) on $\ge 1\star$ controls. Leave-one-gene-out (LOGO) analysis confirms zero single-gene dependence (all cytosolic min $\text{LOGO OR}=4.02$, max $p=1.20\times 10^{-3}$, dropping \texttt{RAF1}; IDR $<70$ min $\text{LOGO OR}=12.33$, max $p=4.57\times 10^{-6}$, dropping \texttt{CCND2}). Excluding all 30 dual germline-Mendelian / CGC-adjacent signaling genes (including \texttt{TSC2}, \texttt{MTOR}, \texttt{RAF1}, \texttt{PTPN11}, \texttt{TGFBR1/2}, \texttt{CCND2}, \texttt{DDX3X}) preserves $\ge 2\star$ IDR $<70$ $\text{OR}=16.29$ ($[3.92,94.34]$, $p=8.05\times 10^{-6}$, $n=272$) and within-MS $\text{OR}=5.38$ ($[1.59,23.18]$, $p=2.99\times 10^{-3}$, $n=142$).
+  \item \textbf{Independent Signal Beyond AlphaMissense, 3D Structure, and Gene Identity---with Candid CMH Caveats:} As a standalone general missense classifier within disordered MS-indexed sites ($\ge 2\star$), AFK $\text{ETD@10}$ achieves $\text{AUROC}=0.7372$ across all $n=120$ sites ($0.7267$, 95\% CI $[0.6062, 0.8461]$ on the $n=116$ complete-case baseline cohort), naturally below general evolutionary/structural predictors such as AlphaMissense ($0.9261$), REVEL ($0.9476$), CADD ($0.9401$), and ESM1b ($0.8815$), because AFK models kinase-substrate recognition rather than protein folding stability. Crucially, multivariable logistic regression adjusting simultaneously for AlphaMissense, continuous pLDDT, 3D RSA, and the LOO gene pathogenic prior (Table~\ref{tab:logit}) indicates that \textbf{binary AFK \texttt{very high} contributes statistically significant independent signal across all 6/6 strata} ($\text{Adj.\ OR}=3.42$--$9.41$, standard $p=5.39\times 10^{-4}$ to $4.07\times 10^{-2}$; gene-clustered robust SE $p=2.00\times 10^{-3}$ to $5.33\times 10^{-2}$), whereas continuous linear $\text{ETD@10}$ reaches $p<0.05$ in only 1/6 strata ($\ge 1\star$ IDR, $p=4.64\times 10^{-2}$), reflecting the sharp threshold behavior above $\text{ETD@10}=2.75$. We note candidly that within-gene CMH tests (Table~\ref{tab:calibration}) are severely underpowered by sparse doubly-informative genes ($d_g=1$--$12$ in $\ge 2\star$ strata; $0/38$ AFK CMH tests reach $p<0.05$) despite concordant point estimates ($\text{CMH OR}=2.00$--$\infty$ across AFK \texttt{very high} strata in Table~\ref{tab:calibration}). Twin $\ge 1\star$ negative controls confirm mechanistic specificity: non-cytosolic abolitions ($\text{OR}=0.29$, $p=0.222$) and non-abolishing $\text{S}\leftrightarrow\text{T}$ / $\text{D/E}$ substitutions ($\text{OR}=0.70$, $p=0.762$) show zero enrichment.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_calibration_idr_paradox.pdf}
+  \caption{\textbf{Phase 1 calibration across 323 non-oncology germline Mendelian proteins.} \textbf{(A)} AFK 5-tier pathogenicity ladder within $\ge 2\star$ MS-indexed cytosolic/nuclear sites ($n=207$), dipping slightly from \texttt{very low} ($37.0\%$) to \texttt{low} ($31.3\%$) before rising monotonically to $82.4\%$ ($28/34$) at \texttt{very high} while median 3D exposure stays elevated ($\text{RSA}=62.1\%$). \textbf{(B)} Forest plot of Fisher ORs with exact conditional 95\% CIs, multivariable confounder-adjusted logistic ORs (purple), and twin $\ge 1\star$ null negative controls (gray band). \textbf{(C)} AlphaFold DB pLDDT vs.\ Shrake--Rupley 3D RSA across all $913$ $\ge 2\star$ controls showing dense concentration of AFK \texttt{very high} pathogenic switches inside the $\text{pLDDT}<70$ IDR frontier ($\text{OR}=16.81$, $p=1.69\times 10^{-8}$).}
+  \label{fig:cal}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{All 12 pre-specified multivariable logistic regression models adjusting simultaneously for AlphaMissense, continuous pLDDT, 3D RSA, and empirical-Bayes leave-one-out gene pathogenic prior (\emph{genenull}-aware control).} Binary AFK \texttt{very high} ($\text{ETD@10}\ge 2.75$) is significant across all 6/6 strata ($p<0.05$; gene-clustered robust SE $p_{\text{cl}}<0.05$ in 5/6 and $0.053$ in 1/6), whereas linear $\text{ETD@10}$ reaches $p<0.05$ in only 1/6 strata because pathogenicity enrichment is sharply thresholded at \texttt{very high}.}
+\label{tab:logit}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{ClinVar Star Tier} & \textbf{Stratum} & \textbf{$n$} & \textbf{AFK Feature} & \textbf{Adj.\ OR} & \textbf{95\% CI} & \textbf{Std.\ $p$} & \textbf{Cluster SE $p_{\text{cl}}$} \\
+\midrule
+$\ge 2\star$ Gold & All Cytosolic Abolishing & 899 & AFK Very High & \textbf{9.41} & $[1.99, 44.60]$ & $\mathbf{4.74\times 10^{-3}}$ & $\mathbf{2.40\times 10^{-3}}$ \\
+$\ge 2\star$ Gold & Within MS-Indexed Sites & 198 & AFK Very High & \textbf{7.91} & $[1.53, 40.81]$ & $\mathbf{1.36\times 10^{-2}}$ & $\mathbf{8.47\times 10^{-3}}$ \\
+$\ge 2\star$ Gold & IDR ($\text{pLDDT}<70$) & 367 & AFK Very High & \textbf{8.11} & $[1.09, 60.22]$ & $\mathbf{4.07\times 10^{-2}}$ & $\mathbf{4.35\times 10^{-2}}$ \\
+$\ge 2\star$ Gold & All Cytosolic Abolishing & 899 & Continuous ETD@10 & 1.22 & $[0.86, 1.73]$ & $2.55\times 10^{-1}$ & $3.39\times 10^{-1}$ \\
+$\ge 2\star$ Gold & Within MS-Indexed Sites & 198 & Continuous ETD@10 & 1.53 & $[0.73, 3.21]$ & $2.62\times 10^{-1}$ & $2.90\times 10^{-1}$ \\
+$\ge 2\star$ Gold & IDR ($\text{pLDDT}<70$) & 367 & Continuous ETD@10 & 1.55 & $[0.93, 2.58]$ & $9.35\times 10^{-2}$ & $2.07\times 10^{-1}$ \\
+\midrule
+$\ge 1\star$ Expanded & All Cytosolic Abolishing & 2,050 & AFK Very High & \textbf{5.32} & $[2.06, 13.71]$ & $\mathbf{5.39\times 10^{-4}}$ & $\mathbf{2.00\times 10^{-3}}$ \\
+$\ge 1\star$ Expanded & IDR ($\text{pLDDT}<70$) & 975 & AFK Very High & \textbf{4.21} & $[1.26, 14.13]$ & $\mathbf{1.98\times 10^{-2}}$ & $\mathbf{4.97\times 10^{-2}}$ \\
+$\ge 1\star$ Expanded & Within MS-Indexed Sites & 436 & AFK Very High & \textbf{3.42} & $[1.15, 10.18]$ & $\mathbf{2.69\times 10^{-2}}$ & $5.33\times 10^{-2}$ \\
+$\ge 1\star$ Expanded & All Cytosolic Abolishing & 2,050 & Continuous ETD@10 & 1.21 & $[0.98, 1.49]$ & $8.36\times 10^{-2}$ & $1.44\times 10^{-1}$ \\
+$\ge 1\star$ Expanded & IDR ($\text{pLDDT}<70$) & 975 & Continuous ETD@10 & \textbf{1.34} & $[1.00, 1.79]$ & $\mathbf{4.64\times 10^{-2}}$ & $9.44\times 10^{-2}$ \\
+$\ge 1\star$ Expanded & Within MS-Indexed Sites & 436 & Continuous ETD@10 & 1.46 & $[0.88, 2.43]$ & $1.43\times 10^{-1}$ & $2.53\times 10^{-1}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{20 Never-Assayed Germline Mendelian Phosphosite-Abolishing VUS}
+Applying the calibrated funnel to 17,310 canonical-verified pure ClinVar germline VUS across 323 non-oncology proteins (Section~2.4) yields \textbf{20 vetted, zero-prior-art VUS across 19 Mendelian genes} (17 Tier-1 high-concordance and 3 Tier-2 exploratory; Figure~\ref{fig:sl} and Table~\ref{tab:shortlist}). Sixteen of 20 ($80.0\%$) sit inside intrinsically disordered or flexible regulatory loops ($\text{pLDDT}<70$, median $41.6$) with high solvent accessibility (median $\text{RSA}=0.549$, range $0.242$--$0.854$). Fourteen of 20 ($70.0\%$) are either scored benign/ambiguous by AlphaMissense ($\text{AM}<0.564$, $n=12$) or absent from dbNSFP AlphaMissense ($n=2$: \texttt{HSPB1 S158C} and \texttt{TPM1 S283Y}), while 6/20 are dual-concordant switches ($\text{AM}\ge 0.564$) where AFK nominates the candidate catalytic kinase for biochemical testing. Thirteen of 20 ($65.0\%$) are completely absent ($\text{AC}=0$) from gnomAD v4, 13/20 are unannotated in UniProt \texttt{MOD\_RES}, and 6/20 reside in \textbf{ACMG SF v3.2} actionable genes \citep{miller2023acmgsf} (\texttt{TNNI3}, \texttt{TPM1}, \texttt{TSC2}, \texttt{TGFBR1}, \texttt{TGFBR2}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_shortlist_20_landscape.pdf}
+  \caption{\textbf{Multi-track translational profile of all 20 never-assayed germline Mendelian phosphosite-abolishing VUS.} \textbf{(A)} AFK $\text{ETD@10}$ and top external \emph{trans} kinase $P(k,s)$ (Dual-Track \texttt{*cis+} denotes self-phosphorylating receptor kinases \texttt{TGFBR1}/\texttt{TGFBR2}; \texttt{T2} denotes Tier-2 exploratory). \textbf{(B)} AlphaFold DB pLDDT showing 16/20 candidates inside the $\text{pLDDT}<70$ IDR zone. \textbf{(C)} Shrake--Rupley 3D RSA confirming solvent exposure ($\ge 0.24$) for all 20 sites. \textbf{(D)} AlphaMissense score contrast highlighting 14/20 blind-spot or unscored rescues alongside gnomAD v4 allele count and human STRING (\texttt{9606})/Reactome (\texttt{R-HSA})/UniProt PTM badges.}
+  \label{fig:sl}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Complete 20-variant vetted shortlist of never-assayed germline Mendelian phosphosite-abolishing ClinVar VUS.} Uniform \texttt{ROUND\_HALF\_UP} formatting. Every variant has 0 prior publications across ClinVar PMIDs, PubMed, Europe PMC Open Access full text, OpenAlex, and initiator-Met-1 offset checks, and gnomAD v4 all-ancestry $\text{max AF}<10^{-4}$. $^{\dagger}$ACMG SF v3.2 actionable gene; $^{e}$Tier-2 exploratory (broad umbrella Reactome or low-confidence STRING link only); $^{*}$Dual-Track \emph{cis}-autophosphorylation ranked \#1 by AFK; $^{\S}$\texttt{MTOR S1821N} bench spec pairs broadly expressed \texttt{PIM1} ($P=0.52$) alongside hematopoietic-enriched \texttt{PIM2} ($0.53$); $^{\ddagger}$\texttt{TPM1 S283Y} uses C-terminal 9-mer \texttt{HALNDMTSI} or N-extended 15-mer \texttt{ISEELDHALNDMTSI} (aa 270--284) and pairs AFK \#1 \texttt{IKBKB} with UniProt's Ca$^{2+}$/calmodulin-dependent \texttt{DAPK1}.}
+\label{tab:shortlist}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlclrrrrlcl}
+\toprule
+\textbf{\#} & \textbf{Gene} & \textbf{Variant (VCV)} & \textbf{GRCh38 Coord} & \textbf{ETD} & \textbf{Ext1 ($P$)} & \textbf{pLDDT} & \textbf{RSA} & \textbf{AM / AC} & \textbf{UP} & \textbf{Synthetic WT Peptide ($\pm 7$ aa)} \\
+\midrule
+1 & \texttt{HSPB1} & \texttt{S158C} (1401746) & \texttt{chr7:76304028:C>G} & 4.19 & \texttt{MAPK14} (0.60) & 93.6 & 0.242 & NA / 2 & 0 & \texttt{TQVSSSLSPEGTLTV} \\
+2 & \texttt{TCF4} & \texttt{S528Y} (2833743) & \texttt{chr18:55232575:G>T} & 4.04 & \texttt{CSNK2A1} (0.67) & 40.0 & 0.699 & 0.209 / 0 & 0 & \texttt{ENLQDTKSSEDKKLD} \\
+3 & \texttt{TGFBR2}$^{\dagger}$ & \texttt{S198R}$^{*}$ (3069845) & \texttt{chr3:30671777:T>A} & 3.89 & \texttt{AKT1} (0.46) & 53.5 & 0.333 & 0.137 / 0 & 0 & \texttt{VNRQQKLSSTWETGK} \\
+4 & \texttt{TNNI3}$^{\dagger}$ & \texttt{S42F} (935022) & \texttt{chr19:55156628:G>A} & 3.76 & \texttt{PRKCB} (0.49) & 91.2 & 0.448 & 0.952 / 0 & 1 & \texttt{AKKKSKISASRKLQL} \\
+5 & \texttt{TGFBR1}$^{\dagger}$ & \texttt{S165L}$^{*}$ (4802228) & \texttt{chr9:99132659:C>T} & 3.60 & \texttt{PRKCA} (0.43) & 31.2 & 0.518 & 0.326 / 0 & 1 & \texttt{VPNEEDPSLDRPFIS} \\
+6 & \texttt{KRT5} & \texttt{S75Y} (982659) & \texttt{chr12:52520073:G>T} & 3.59 & \texttt{PRKACB} (0.49) & 31.8 & 0.672 & 0.721 / 11 & 1 & \texttt{LGGSKRISISTSGGS} \\
+7 & \texttt{BICD2}$^{e}$ & \texttt{S30C} (949791) & \texttt{chr9:92764656:G>C} & 3.56 & \texttt{PRKACB} (0.44) & 79.4 & 0.411 & 0.113 / 0 & 0 & \texttt{RAEVKRLSHELAETT} \\
+8 & \texttt{SQSTM1} & \texttt{S28R} (4788832) & \texttt{chr5:179821020:C>G} & 3.52 & \texttt{MAPK8} (0.47) & 65.4 & 0.474 & 0.436 / 10 & 0 & \texttt{RRFSFCCSPEPEAEA} \\
+9 & \texttt{FLNA} & \texttt{S966Y} (1305055) & \texttt{chrX:154361717:G>T} & 3.48 & \texttt{MAPK8} (0.51) & 31.8 & 0.291 & 0.303 / 0 & 0 & \texttt{SPFSVAVSPSLDLSK} \\
+10 & \texttt{SMC3} & \texttt{S1077R} (2886320) & \texttt{chr10:110602599:T>A} & 3.42 & \texttt{CSNK2A1} (0.57) & 34.8 & 0.665 & 0.241 / 9 & 0 & \texttt{EGEGSGESERGSGSQ} \\
+11 & \texttt{DEPDC5} & \texttt{T1531N} (1063350) & \texttt{chr22:31906277:C>A} & 3.41 & \texttt{AKT1} (0.50) & 38.0 & 0.854 & 0.092 / 2 & 0 & \texttt{QRRRRNSTSSTNQNM} \\
+12 & \texttt{TNNI3}$^{\dagger}$ & \texttt{S23F} (4756663) & \texttt{chr19:55157090:G>A} & 3.36 & \texttt{PRKACB} (0.46) & 49.6 & 0.628 & 0.873 / 0 & 1 & \texttt{PAPIRRRSSNYRAYA} \\
+13 & \texttt{MTOR} & \texttt{S1821N}$^{\S}$ (4873640) & \texttt{chr1:11130680:C>T} & 3.32 & \texttt{PIM2} (0.53) & 43.2 & 0.590 & 0.120 / 1 & 0 & \texttt{KKKLRHASGANITNA} \\
+14 & \texttt{RUNX2} & \texttt{S196G} (1462248) & \texttt{chr6:45437952:A>G} & 3.24 & \texttt{AKT2} (0.43) & 98.4 & 0.272 & 0.989 / 0 & 0 & \texttt{GRSGRGKSFTLTITV} \\
+15 & \texttt{SLC29A3}$^{e}$ & \texttt{S280C} (2123432) & \texttt{chr10:71362019:C>G} & 3.24 & \texttt{PRKACB} (0.52) & 34.2 & 0.724 & 0.079 / 0 & 0 & \texttt{EEELPQDSLSAPSVA} \\
+16 & \texttt{TPM1}$^{\dagger}$ & \texttt{S283Y}$^{\ddagger}$ (4865887) & \texttt{chr15:63064139:C>A} & 3.24 & \texttt{IKBKB} (0.52) & 49.0 & 0.510 & NA / 0 & 1 & \texttt{HALNDMTSI} (9-mer) \\
+17 & \texttt{TSC2}$^{\dagger}$ & \texttt{S939R} (1510709) & \texttt{chr16:2076565:T>A} & 3.24 & \texttt{AKT1} (0.59) & 31.2 & 0.577 & 0.998 / 0 & 1 & \texttt{SFRARSTSLNERPKS} \\
+18 & \texttt{PCDH19}$^{e}$ & \texttt{S758R} (1012004) & \texttt{chrX:100403538:G>T} & 3.22 & \texttt{PRKCA} (0.55) & 32.2 & 0.556 & 0.303 / 0 & 0 & \texttt{KKTEEKVSLRGKRIA} \\
+19 & \texttt{CFTR} & \texttt{S790C} (3832566) & \texttt{chr7:117592536:C>G} & 3.19 & \texttt{PRKCA} (0.48) & 28.9 & 0.694 & 0.101 / 0 & 1 & \texttt{IHRKTTASTRKVSLA} \\
+20 & \texttt{FOXG1} & \texttt{T279N} (2444695) & \texttt{chr14:28768115:C>A} & 3.18 & \texttt{AKT1} (0.54) & 62.7 & 0.542 & 0.773 / 1 & 0 & \texttt{KLRRRSTTSRAKLAF} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Flagship Mechanistic Case Studies and 1-Week Bench Assays}
+Figure~\ref{fig:flag} illustrates the full-length AlphaFold DB pLDDT and PAE domain architecture for four flagship translational switches. Because 14/20 peptides retain neighboring Ser/Thr residues within $\pm 2\,\text{aa}$ (notably \texttt{TNNI3 S23F} adjacent to \texttt{S24}, \texttt{DEPDC5 T1531N}, \texttt{TCF4 S528Y}, and \texttt{FOXG1 T279N}), \nolinkurl{data/bench_validation_specs_20.json} explicitly prescribes site-resolved LC-MS/MS phospho-peptide mapping or phospho-site-specific antibodies (rather than bulk ADP-Glo ATP consumption alone) on all multi-S/T peptides:
+\begin{itemize}
+  \item \textbf{Cardiac Troponin I (\texttt{TNNI3 p.Ser23Phe} and \texttt{p.Ser42Phe}, HCM7, ACMG SF v3.2):} Both alleles are absent from gnomAD v4 ($\text{AC}=0$) and have zero prior literature reports even after initiator-Met-1 offset checks (\texttt{S22F}/\texttt{S41F}). \texttt{Ser23} sits in the disordered N-terminal tail ($\text{pLDDT}=49.6$, $\text{RSA}=0.628$) upstream of the PAE rigid domain (residues 41--136) and is targeted by PKA (\texttt{PRKACB} $P=0.46$, \texttt{PRKACA} $0.45$, STRING $0.952$); \texttt{Ser42} sits on the exposed surface ($\text{RSA}=0.448$) of the troponin C-binding helix targeted by PKC (\texttt{PRKCB} $0.49$, \texttt{PRKCA} $0.48$).
+  \item \textbf{Tuberin (\texttt{TSC2 p.Ser939Arg}, Tuberous Sclerosis 2, ACMG SF v3.2):} Absent from gnomAD v4 ($\text{AC}=0$), \texttt{p.Ser939Arg} abolishes the canonical \texttt{AKT1} inhibitory phosphorylation switch inside a disordered regulatory loop ($\text{pLDDT}=31.2$, $\text{RSA}=0.577$, AFK \texttt{AKT1} $P=0.59$, STRING $0.990$, 18 shared human Reactome pathways including \emph{PIP3 activates AKT signaling}, $\text{AM}=0.998$), yet the human arginine allele has never been functionally assayed.
+  \item \textbf{CFTR (\texttt{CFTR p.Ser790Cys}, Cystic Fibrosis):} Absent from gnomAD v4 ($\text{AC}=0$) and misclassified benign by AlphaMissense ($\text{AM}=0.101$), \texttt{p.Ser790Cys} abolishes a curated PKC phosphosite directly inside the disordered R-domain ($\text{pLDDT}=28.9$, $\text{RSA}=0.694$) forming the PAE-verified flexible joint between \texttt{TMD1+NBD1} (1--640) and \texttt{TMD2+NBD2} (843--1434) (AFK \texttt{PRKCA} $P=0.48$, STRING $0.320$, 5 human Reactome pathways).
+  \item \textbf{GATOR1 Subunit \texttt{DEPDC5} (\texttt{p.Thr1531Asn}, Familial Focal Epilepsy) and \texttt{TCF4} (\texttt{p.Ser528Tyr}, Pitt-Hopkins):} Both sit in highly exposed disordered loops ($\text{RSA}=0.854$ and $0.699$), are unannotated in UniProt \texttt{MOD\_RES}, and are scored benign by AlphaMissense ($\text{AM}=0.092$ and $0.209$), yet match canonical kinase consensus motifs (\texttt{RXRXXT*} for \texttt{AKT1}/\texttt{AKT3}, STRING $0.517$, 2 human Reactome pathways; \texttt{SED} for \texttt{CSNK2A1}, $P=0.67$, 14 human Reactome pathways).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_flagship_assays_architecture.pdf}
+  \caption{\textbf{AlphaFold DB pLDDT profiles, PAE rigid domains, and synthetic peptide validation targets for four flagship shortlist switches.} Blue shading marks rigid domains pre-extracted from AlphaFold DB PAE matrices and frozen in \texttt{data/flagship\_plddt\_profiles.json}; rose shading marks disordered/flexible loops ($\text{pLDDT}<70$). Every flagship switch is directly testable in 5--10 business days ($\sim\$450$--$\$800$) via paired WT vs.\ mutant synthetic peptides and commercial active human Ser/Thr kinases (\texttt{data/bench\_validation\_specs\_20.json}).}
+  \label{fig:flag}
+\end{figure}
+
+\section{Discussion and Limitations}
+Our findings reconcile an apparent contradiction in phosphoproteomic variant interpretation: raw MS phosphosites are depleted for germline pathogenicity because mass spectrometry preferentially detects abundant disordered surface loops, yet AlphaFold Kinome's structural site-trust score ($\text{ETD@10}\ge 2.75$) cleanly separates biologically constrained kinase switches from passenger noise inside those exact disordered loops ($\text{OR}=16.81$; multivariable $\text{Adj.\ OR}=8.11$ in $\ge 2\star$ and $4.21$ in $\ge 1\star$ IDRs). This complements both general missense predictors \citep{cheng2023alphamissense,ioannidis2016revel} and structured-only ($\text{pLDDT}\ge 70$) oncology platforms \citep{duarte2026kinomevus}, and parallels our prior calibrated cis-regulatory VUS workflow \citep{brightburrow2026d04}.
+
+Four limitations must be respected when translating these hypotheses to the bench: (1) \textbf{Monomeric, unprimed wild-type model:} AFK scores wild-type substrates against monomeric catalytic kinase chains without obligate cofactors (explaining why calmodulin-dependent \texttt{DAPK1} ranks \#179 on \texttt{TPM1 S283} while heart-expressed \texttt{IKBKB} ranks \#1; our protocol assays both) or hierarchical phospho-priming; (2) \textbf{Biological directionality:} Abolishing an inhibitory phosphorylation site (e.g., \texttt{TSC2 S939R}) may alter signaling via gain- or loss-of-regulation rather than simple protein destabilization, requiring pathway-specific cellular readouts (e.g., pS6K1, pSMAD2/3, or short-circuit current) alongside site-resolved LC-MS/MS peptide phosphorylation; (3) \textbf{Protein coverage:} AFK omits 81 of our 404 resolved panel proteins---27 exceeding single-monomer length limits ($>2{,}700\,\text{aa}$, e.g., \texttt{DMD}, \texttt{RYR2}, \texttt{KMT2D}, \texttt{ANK2}) and 54 proteins $\le 2{,}700\,\text{aa}$ lacking AFK/EPSD-indexed phosphosites; and (4) \textbf{Preclinical scope and license:} All AFK-derived data carry \texttt{CC BY-NC 4.0} non-commercial research terms, and computational prioritization cannot substitute for wet-lab functional evidence under ACMG/AMP guidelines \citep{richards2015acmg}.
+
+\section*{Reproducibility and Data Availability}
+All frozen datasets, offline calibration scripts (\texttt{scripts/recompute\_calibration.py}, $\max|\Delta|=0.00$), integrity audits (\texttt{scripts/verify\_shortlist\_integrity.py}), deterministic figure generators, four standalone 1-page translational dossiers (\texttt{dossiers/}), and SHA-256 checksums (\texttt{SHA256SUMS.txt}) are verified offline by executing \texttt{./verify.sh}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
