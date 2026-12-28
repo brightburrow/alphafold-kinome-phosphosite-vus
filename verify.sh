@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
-echo "=== BrightBurrow Labs D05 Deterministic Offline Verification ==="
+echo "=== BrightBurrow Labs D06 Deterministic Offline Verification ==="
 echo "[1/4] Recomputing Phase 1 calibration & verifying 0.00e+00 drift..."
 uv run --with scipy --with numpy --with pandas --with scikit-learn --with statsmodels --with pyarrow \
   python3 scripts/recompute_calibration.py
@@ -20,4 +20,4 @@ SOURCE_DATE_EPOCH=1766908800 uv run --with matplotlib --with numpy --with pandas
 echo "[4/4] Verifying SHA256SUMS.txt across frozen data, scripts, figures, dossiers, and paper..."
 shasum -a 256 -c SHA256SUMS.txt
 
-echo "=== ALL CHECKS PASSED (D05) ==="
+echo "=== ALL CHECKS PASSED (D06) ==="

@@ -1,11 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this benchmark, shortlist, or bench-ready validation protocols, please cite this release and the upstream AlphaFold Kinome publication (Basu et al., 2026)."
+message: "If you use this benchmark, shortlist, or bench-ready validation protocols, please cite this release (code MIT; AFK-derived data CC BY-NC 4.0 non-commercial research use) and the upstream AlphaFold Kinome publication (Basu et al., 2026)."
 title: "Calibrated AlphaFold Kinome Prioritization of 20 Never-Assayed Germline Mendelian Phosphosite-Abolishing VUS Across 19 Non-Oncology Disease Genes"
-type: software
+type: dataset
 authors:
   - name: "BrightBurrow Labs"
     email: "research@brightburrowlabs.com"
     website: "https://brightburrowlabs.com"
+doi: "10.5281/zenodo.25720114"
+repository-code: "https://github.com/brightburrow/alphafold-kinome-phosphosite-vus"
 version: "1.0.0"
 date-released: "2026-12-28"
 url: "https://brightburrowlabs.com"

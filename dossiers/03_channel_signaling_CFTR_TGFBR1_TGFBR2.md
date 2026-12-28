@@ -1,7 +1,7 @@
 # Translational Validation Dossier 03 — Epithelial Channel & TGF-beta Receptor Regulatory Switches (`CFTR`, `TGFBR1`, `TGFBR2`)
 
 **BrightBurrow Labs** (`https://brightburrowlabs.com` | `research@brightburrowlabs.com`)  
-**Study:** Calibrated AlphaFold Kinome Prioritization of Germline Mendelian Phosphosite-Abolishing VUS (`D05`)  
+**Study:** Calibrated AlphaFold Kinome Prioritization of Germline Mendelian Phosphosite-Abolishing VUS (`D06`)  
 **Scope:** Preclinical wet-lab molecular hypotheses prioritized for *in vitro* recombinant kinase + peptide / Phos-tag SDS-PAGE assays (non-commercial research use under AlphaFold Kinome `CC BY-NC 4.0`; not clinical diagnoses).
 
 ---

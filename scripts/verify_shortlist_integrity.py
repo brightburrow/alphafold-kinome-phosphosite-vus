@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline deterministic integrity verifier for the 20-variant D05 shortlist.
+"""Offline deterministic integrity verifier for the 20-variant D06 shortlist.
 
 Validates every invariant across data/vetted_shortlist_20.tsv,
 data/vetted_shortlist_20.json, data/bench_validation_specs_20.json,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic publication-grade figure generator for D05 (300 DPI PNG + vector PDF).
+"""Deterministic publication-grade figure generator for D06 (300 DPI PNG + vector PDF).
 
 Reads strictly from frozen data/ files and uses SOURCE_DATE_EPOCH=1766908800 and
 fixed Matplotlib PDF/PNG metadata for bit-identical offline reproducibility.
@@ -45,11 +45,11 @@ PAL = {
 }
 
 PDF_META = {
-    "Creator": "BrightBurrow Labs D05 Pipeline",
+    "Creator": "BrightBurrow Labs D06 Pipeline",
     "Producer": "Matplotlib",
     "CreationDate": None,
 }
-PNG_META = {"Software": "BrightBurrow Labs D05 Pipeline"}
+PNG_META = {"Software": "BrightBurrow Labs D06 Pipeline"}
 
 
 def fmt_rhu(val, ndigits=1):

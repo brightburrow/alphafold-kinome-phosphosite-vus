@@ -1,7 +1,7 @@
 # Translational Validation Dossier 01 — Cardiac Sarcomere Phosphosite Switches (`TNNI3`, `TPM1`)
 
 **BrightBurrow Labs** (`https://brightburrowlabs.com` | `research@brightburrowlabs.com`)  
-**Study:** Calibrated AlphaFold Kinome Prioritization of Germline Mendelian Phosphosite-Abolishing VUS (`D05`)  
+**Study:** Calibrated AlphaFold Kinome Prioritization of Germline Mendelian Phosphosite-Abolishing VUS (`D06`)  
 **Scope:** Preclinical wet-lab molecular hypotheses prioritized for *in vitro* recombinant kinase + peptide / Phos-tag SDS-PAGE assays (non-commercial research use under AlphaFold Kinome `CC BY-NC 4.0`; not clinical diagnoses).
 
 ---

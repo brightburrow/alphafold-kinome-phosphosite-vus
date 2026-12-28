@@ -1,6 +1,8 @@
 # Calibrated AlphaFold Kinome Prioritization of 20 Never-Assayed Germline Mendelian Phosphosite-Abolishing VUS Across 19 Non-Oncology Disease Genes
 
-**BrightBurrow Labs** (`https://brightburrowlabs.com` | `research@brightburrowlabs.com`)
+**BrightBurrow Labs** (`https://brightburrowlabs.com` | `research@brightburrowlabs.com`)  
+**Zenodo Concept DOI:** [`10.5281/zenodo.25720114`](https://doi.org/10.5281/zenodo.25720114) (always resolves to latest release; `v1.0.0` pinned archive `10.5281/zenodo.25720115`)  
+**GitHub Release:** [`brightburrow/alphafold-kinome-phosphosite-vus` (`v1.0.0`)](https://github.com/brightburrow/alphafold-kinome-phosphosite-vus/releases/tag/v1.0.0)
 
 > [!IMPORTANT]
 > **Non-Commercial Research License & Clinical Scope:** Code in `scripts/` is MIT-licensed (`LICENSE`). Derived tables in `data/` incorporate predictions from **AlphaFold Kinome (`CC BY-NC 4.0`, non-commercial research use only — https://alphafold.ebi.ac.uk/terms)** alongside UniProt (https://www.uniprot.org/help/license) and EPSD (https://epsd.biocuckoo.cn/). See `THIRD_PARTY_NOTICES.md`. All prioritized variants are **computational molecular hypotheses intended strictly for preclinical wet-lab validation** (e.g., recombinant kinase + synthetic peptide assays and cellular Phos-tag SDS-PAGE), not clinical diagnoses or ACMG/AMP variant reclassifications.
@@ -68,6 +70,6 @@ Requires `uv` (https://docs.astral.sh/uv/). All verification runs **100% offline
 - `data/` — Frozen calibration controls (`calibration_clinvar_st_controls.parquet`), stratified calibration summary with exact conditional 95% CIs (`calibration_summary.tsv`), all 12 multivariable logit models, clustered SEs, macro within-gene AUROC & CGC-free sensitivity (`calibration_thresholds.json`), 20-variant shortlist with exact `R-HSA-*` human Reactome counts & Tier-1/Tier-2 labels (`vetted_shortlist_20.tsv`/`.json`), bench-ready peptide/kinase protocols with adjacent-S/T LC-MS/MS caveats (`bench_validation_specs_20.json`), attrition funnel (`attrition_funnel.json`), offline flagship pLDDT curves (`flagship_plddt_profiles.json`), and master `fact_sheet.json`.
 - `scripts/` — Deterministic offline verification (`recompute_calibration.py`, `verify_shortlist_integrity.py`) and figure generation (`generate_figures.py`).
 - `figures/` — Publication-grade 300 DPI PNG + vector PDF figures (`fig1_calibration_idr_paradox`, `fig2_shortlist_20_landscape`, `fig3_flagship_assays_architecture`).
-- `dossiers/` — Four standalone 1-page translational validation dossiers tailored to cardiac sarcomere, mTOR/epilepsy, channel/TGF-beta, and neurodevelopmental/neuromuscular wet labs.
+- `dossiers/` — Index (`dossiers/README.md`) plus four standalone 1-page translational validation dossiers tailored to cardiac sarcomere, mTOR/epilepsy, channel/TGF-beta, and neurodevelopmental/neuromuscular wet labs.
 - `paper/` — Compiled manuscript (`paper/main.pdf`), LaTeX source (`paper/main.tex`), and live-verified bibliography (`paper/refs.bib`).
 - `SHA256SUMS.txt` — Cryptographic manifest verified by `./verify.sh`.
